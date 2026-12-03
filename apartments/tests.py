@@ -107,3 +107,21 @@ class ApartmentDetailViewTests(TestCase):
             response.context["marker_position"],
             0,
         )
+
+    def test_marker_position_is_none_without_price_difference(self):
+        self.apartment.price_difference_pct = None
+        self.apartment.save(
+            update_fields=["price_difference_pct"]
+        )
+
+        response = self.client.get(
+            reverse(
+                "apartment_detail",
+                args=[self.apartment.pk],
+            )
+        )
+
+        self.assertIsNone(
+            response.context["marker_position"]
+        )
+
