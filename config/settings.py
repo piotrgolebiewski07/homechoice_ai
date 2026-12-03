@@ -35,8 +35,8 @@ ALLOWED_HOSTS = os.environ.get(
 ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://homechoice.com.pl",
-    "https://www.homechoice.com.pl",
+    "https://homechoiceai.com.pl",
+    "https://www.homechoiceai.com.pl",
 ]
 
 # Application definition
